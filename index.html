@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ReCampus – Circular Fashion at Fordham University</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --card: #111827;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.15);
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #1f2933;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --shadow-soft: 0 20px 45px rgba(0,0,0,0.45);
+      --shadow-card: 0 16px 30px rgba(0,0,0,0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #1f2937 0, #050816 45%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    /* Navbar */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 30% 10%, #bbf7d0 0, #22c55e 40%, #166534 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 10px 20px rgba(34, 197, 94, 0.45);
+    }
+
+    .logo-text-main {
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+
+    .logo-text-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(148, 163, 184, 0.16);
+      color: #e5e7eb;
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #4ade80, #22c55e);
+      color: #022c22;
+      font-weight: 600;
+      font-size: 13px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(34, 197, 94, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 36px rgba(34, 197, 94, 0.5);
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* Layout */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 28px;
+      margin-top: 24px;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 880px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.75));
+      border-radius: var(--radius-xl);
+      padding: 28px 24px;
+      border: 1px solid rgba(51, 65, 85, 0.9);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.16);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      font-size: 11px;
+      color: #a5f3fc;
+      margin-bottom: 12px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #4ade80;
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.2);
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 3.2vw, 34px);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #a7f3d0, #4ade80, #22c55e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 460px;
+      margin-bottom: 18px;
+    }
+
+    .hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 18px 0 8px;
+    }
+
+    .metric {
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      min-width: 120px;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+      margin-bottom: 5px;
+    }
+
+    .metric-value {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .metric-value span {
+      font-size: 11px;
+      color: #6b7280;
+      margin-left: 4px;
+    }
+
+    .hero-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #4ade80, #22c55e);
+      color: #022c22;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 15px 35px rgba(34, 197, 94, 0.55);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 45px rgba(34, 197, 94, 0.7);
+    }
+
+    .btn-secondary {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background: rgba(15, 23, 42, 0.8);
+      color: #e5e7eb;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Side card */
+    .side-card {
+      background: radial-gradient(circle at top, #22c55e1c 0, #020617 55%);
+      border-radius: var(--radius-xl);
+      padding: 20px 18px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      box-shadow: var(--shadow-card);
+    }
+
+    .side-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+
+    .side-main {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .side-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .sdg-pill {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.7);
+    }
+
+    .side-list {
+      list-style: none;
+      font-size: 13px;
+      color: #9ca3af;
+      display: grid;
+      row-gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .side-list li::before {
+      content: "• ";
+      color: #4ade80;
+    }
+
+    .side-footer {
+      font-size: 11px;
+      color: #6b7280;
+      border-top: 1px dashed rgba(75, 85, 99, 0.8);
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Section components */
+    .section {
+      margin-top: 34px;
+      padding: 22px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-end;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 880px) {
+      .section-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .bullet-list {
+      list-style: none;
+      font-size: 13px;
+      color: #e5e7eb;
+      display: grid;
+      row-gap: 8px;
+    }
+
+    .bullet-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .bullet-icon {
+      margin-top: 3px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+    }
+
+    /* CTA */
+    .cta {
+      margin-top: 34px;
+      padding: 20px 18px;
+      border-radius: var(--radius-lg);
+      border: 1px dashed rgba(148, 163, 184, 0.9);
+      background: radial-gradient(circle at top left, #16a34a1c 0, #020617 60%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cta-text-main {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .cta-text-sub {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    @media (max-width: 640px) {
+      .cta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    footer {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 11px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <!-- NAVBAR -->
+    <header class="nav">
+      <div class="nav-left">
+        <div class="logo-mark">R</div>
+        <div>
+          <div class="logo-text-main">ReCampus</div>
+          <div class="logo-text-sub">Circular Fashion at Fordham University</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#impact">Impact</a>
+        <a href="#model">How It Works</a>
+        <a href="#esg">ESG & SDGs</a>
+      </nav>
+      <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        Bring ReCampus to Fordham
+      </button>
+    </header>
+
+    <!-- HERO -->
+    <main class="grid">
+      <section class="hero">
+        <div class="pill">
+          <div class="pill-dot"></div>
+          Fordham Launch Campus • Pilot Ready
+        </div>
+
+        <h1>
+          Bringing circular fashion to
+          <span>Fordham University.</span>
+        </h1>
+
+        <p class="hero-sub">
+          ReCampus is a campus-focused resale platform that transforms student-donated clothing into an affordable, sustainable fashion ecosystem at Fordham.
+        </p>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <div class="metric-label">2026 Impact Goal</div>
+            <div class="metric-value">
+              1,200 items
+              <span>diverted from landfills</span>
+            </div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Textile Diversion</div>
+            <div class="metric-value">
+              2,700 m
+              <span>fabric kept in use</span>
+            </div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Annual Operations</div>
+            <div class="metric-value">
+              0.77 tons
+              <span>CO₂e footprint</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="document.getElementById('model').scrollIntoView({behavior:'smooth'})">
+            How ReCampus Works →
+          </button>
+          <button class="btn-secondary" onclick="document.getElementById('impact').scrollIntoView({behavior:'smooth'})">
+            ⬤ Sustainability Impact
+          </button>
+        </div>
+
+        <p class="hero-tagline">
+          Built for Fordham. Powered by reuse. Designed for circularity.
+        </p>
+      </section>
+
+      <!-- SIDE CARD -->
+      <aside class="side-card">
+        <div class="side-title">Fordham Impact Snapshot</div>
+        <div class="side-main">Reducing textile waste on the Rose Hill & Lincoln Center campuses.</div>
+
+        <div class="side-pill-row">
+          <span class="sdg-pill">SDG 12 · Responsible Consumption</span>
+          <span class="sdg-pill">SDG 13 · Climate Action</span>
+          <span class="sdg-pill">SDG 11 · Sustainable Campuses</span>
+        </div>
+
+        <ul class="side-list">
+          <li>All inventory sourced from Fordham student donations.</li>
+          <li>Eliminates upstream manufacturing impacts: water, chemicals, emissions.</li>
+          <li>Local Fordham pickup options minimize shipping emissions.</li>
+          <li>Transparent ESG reporting aligned with GRI & SASB.</li>
+        </ul>
+
+        <div class="side-footer">
+          <span>600+ projected student orders annually.</span>
+          <span>Building a sustainable Fordham campus cycle.</span>
+        </div>
+      </aside>
+    </main>
+
+    <!-- HOW IT WORKS -->
+    <section id="model" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Model</div>
+          <div class="section-title">How ReCampus Works at Fordham</div>
+        </div>
+      </div>
+
+      <div class="section-grid">
+        <ul class="bullet-list">
+          <li><div class="bullet-icon"></div><div><strong>1. Collect</strong> – Students donate gently used clothing at campus drop-off points.</div></li>
+          <li><div class="bullet-icon"></div><div><strong>2. Curate</strong> – Items are inspected, sorted, and tagged for the Fordham marketplace.</div></li>
+          <li><div class="bullet-icon"></div><div><strong>3. List</strong> – Approved pieces are listed online for Fordham students.</div></li>
+          <li><div class="bullet-icon"></div><div><strong>4. Fulfill</strong> – Local campus pickups reduce emissions and shipping needs.</div></li>
+          <li><div class="bullet-icon"></div><div><strong>5. Reward</strong> – Donors receive incentives that encourage reuse and participation.</div></li>
+        </ul>
+
+        <p class="muted">
+          ReCampus launches at Fordham and expands to additional New York campuses. Each campus becomes its own closed-loop hub of reuse, sustainability, and community engagement.
+        </p>
+      </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section id="impact" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Impact</div>
+          <div class="section-title">Environmental & Social Impact</div>
+        </div>
+      </div>
+
+      <div class="section-grid">
+        <ul class="bullet-list">
+          <li><div class="bullet-icon"></div><div>Addresses fast fashion’s waste crisis by diverting thousands of items at Fordham alone.</div></li>
+          <li><div class="bullet-icon"></div><div>Reduces demand for new textile production, saving 2,700+ meters of fabric annually.</div></li>
+          <li><div class="bullet-icon"></div><div>Annual footprint ~1,356 lbs CO₂e (shipping) + 180 lbs (packaging) with strategies for reduction.</div></li>
+          <li><div class="bullet-icon"></div><div>Promotes sustainability habits among students — one of the most trend-driven demographics.</div></li>
+        </ul>
+
+        <p class="muted">
+          As ReCampus grows at Fordham and beyond, we aim to increase textile diversion to 5,000+ meters per year across multiple campuses.
+        </p>
+      </div>
+    </section>
+
+    <!-- ESG -->
+    <section id="esg" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Governance</div>
+          <div class="section-title">ESG & Sustainable Development Goals</div>
+        </div>
+      </div>
+
+      <div class="section-grid">
+        <ul class="bullet-list">
+          <li><div class="bullet-icon"></div><div>ESG reporting aligned with GRI & SASB for transparency.</div></li>
+          <li><div class="bullet-icon"></div><div>Governance pillars: responsible sourcing, data security, safe operations.</div></li>
+          <li><div class="bullet-icon"></div><div>Internal Code of Ethics ensures responsible decision-making and campus accountability.</div></li>
+        </ul>
+
+        <ul class="bullet-list">
+          <li><div class="bullet-icon"></div><div><strong>SDG 12:</strong> Encourages reuse and reduces campus textile waste.</div></li>
+          <li><div class="bullet-icon"></div><div><strong>SDG 13:</strong> Cuts upstream emissions by lowering demand for new clothing production.</div></li>
+          <li><div class="bullet-icon"></div><div><strong>SDG 11:</strong> Makes Fordham a more sustainable, circular community.</div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="cta">
+      <div>
+        <div class="cta-text-main">Bring ReCampus to your Fordham community.</div>
+        <div class="cta-text-sub">
+          We’re partnering with Fordham student leaders, sustainability groups, and campus offices to build a circular fashion system.
+        </div>
+      </div>
+      <div>
+        <a href="mailto:recampusfordham@gmail.com?subject=ReCampus%20Partnership"
+           class="btn-primary">
+          Contact Us →
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> ReCampus at Fordham University.
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
